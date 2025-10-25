@@ -58,7 +58,7 @@ const ShowDetails = () => {
         
       <div className='grid grid-cols-2 md:grid-cols-5 md:px-30 items-center w-full justify-between gap-1' >
         {movie.cast.map((item,i)=>(
-          <div key={i} className='flex w-full flex-col items-center '>
+          <div key={i} className='flex w-full flex-col items-center gap-1'>
           <img  className='flex rounded-full h-30 w-30 object-cover object-center border border-gray-400 dark:border-none' src={item}/>
           <p  className='flex text-xs md:text-sm dark:text-white text-black'>{movie.castnames[i]}</p>
           </div>
