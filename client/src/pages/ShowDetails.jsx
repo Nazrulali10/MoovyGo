@@ -46,7 +46,7 @@ const ShowDetails = () => {
       </div>
 
       <div className='flex flex-col mt-5'>
-      <p className='text-base font-medium md:text-lg text-red-500 dark:text-red-600 '>About movie :</p>
+      <p className='text-base font-medium md:text-lg text-red-500 dark:text-white '>About movie :</p>
       <p className='text-gray-600 dark:text-gray-400 text-xs md:text-sm mt-1'>{movie.description}</p>
       </div>
 
