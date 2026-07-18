@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import { generateSeats } from "../../assets/assets";
-import toast from "react-hot-toast";
+import  { useState } from "react";
 import { useAppContext } from "../../context/AppContext";
 import { CirclePlus } from "lucide-react";
+import { generateSeats } from "../../utils/utils";
+import toast from "react-hot-toast";
 
 const AddMovie = () => {
   const {axios,currency} = useAppContext()
@@ -78,12 +78,15 @@ const AddMovie = () => {
       
       }else{
         toast.error(data.message)
+        console.log(data.message)
+        return
       }
 
 
     } catch (error) {
       toast.error(error.message);
       console.log(error.message);
+      return
     }
     finally{
       setIsConfirming(false)
