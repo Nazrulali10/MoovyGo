@@ -10,14 +10,14 @@ const MyBookings = () => {
      fetchMyBookings()
     },[])
   return (
-    <div className='flex flex-col items-center min-h-[calc(100vh-5rem)] dark:bg-neutral-950 bg-gray-100 dark:text-white text-black pb-10'>
+    <div className='flex flex-col items-center min-h-[calc(100vh-5rem)] h-auto dark:bg-neutral-950 bg-gray-100 dark:text-white text-black pb-10'>
         <div className='flex flex-col items-center mt-10 '>
         <h1 className='text-2xl md:text-4xl'>My Bookings</h1>
         <div className="w-24 h-0.5 rounded-full bg-red-500 mt-3 "></div>
         </div>
         {
           myBookings?
-          <div className='grid grid-cols-1 gap-4 mt-10 h-120 md:h-160 overflow-y-auto overflow-x-hidden  w-80 md:w-160  '>
+          <div className='grid grid-cols-1 gap-4 mt-10   w-84 md:w-160  '>
             {myBookings.map((booking,i)=>(
                 <div key={i}>
                 <BookingCard booking={booking}/>
