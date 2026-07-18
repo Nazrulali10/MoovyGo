@@ -18,6 +18,13 @@ MoovyGo is a full-stack movie ticket booking application built with the MERN sta
 * Ticket confirmation with sound effects
 * Download booking ticket after confirmation
 
+### My Bookings
+
+* Dedicated **My Bookings** page for authenticated users.
+* View all previously booked tickets.
+* Displays movie details, show timing, selected seats, screen number, and booking information.
+* Bookings are linked with both the authenticated user and the corresponding movie using MongoDB references.
+
 ### Secure Authentication
 
 * User registration and login
@@ -135,26 +142,30 @@ OWNER_PASSWORD=your_owner_password
 ## Project Structure
 
 ```txt
-MoovyGo/
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── context/
-│   │   ├── animations/
+
+Client/
+├── public/
+│   └── images/
+├── src/
+│   ├── components/
+│   │   ├── animation/
 │   │   ├── sounds/
-│   │   ├── lib/
-│   │   └── ...
-│
-├── server/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── configs/
-│   └── ...
-│
-└── README.md
+│   │   └── ui/
+│   ├── pages/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── index.css
+│   └── .env
+
+Server/
+├── configs/
+├── controllers/
+├── middlewares/
+├── models/
+├── routes/
+├── .env
+└── index.js
 ```
 
 ---
@@ -163,7 +174,6 @@ MoovyGo/
 
 * QR code-based movie tickets
 * User profile management
-* Booking history
 
 ---
 
@@ -172,3 +182,6 @@ MoovyGo/
 **Nazrul Ali**
 
 Built as a portfolio project to demonstrate full-stack web development using the MERN stack, secure JWT authentication, role-based access control, responsive UI design, interactive seat booking, Context API state management, and scalable application architecture.
+
+
+
