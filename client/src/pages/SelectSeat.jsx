@@ -4,9 +4,13 @@ import { useEffect, useState } from "react";
 import Seat from "../components/Seat";
 import toast from "react-hot-toast";
 import Button from "../components/ui/Button";
+import socket from "../lib/socket";
+import { useRef } from "react";
 
 const SelectSeat = () => {
   const [selectedShow, setSelectedShow] = useState();
+  const [heldSeats, setHeldSeats] = useState([]);
+  const selectedSeatsRef = useRef([]);
   const { id } = useParams();
   const {
     Navigate,
@@ -81,9 +85,72 @@ const SelectSeat = () => {
 
    
   };
+
+  const handleSeatHold = (seat) => {
+  socket.emit("holdSeat", {
+    movieId: id,
+    seat: seat,
+  });
+};
+
+const handleSeatRelease = (seat) => {
+  socket.emit("releaseSeat", {
+    movieId: id,
+    seat: seat,
+  });
+};
+
+useEffect(() => {
+  selectedSeatsRef.current = selectedSeats;
+}, [selectedSeats]);
+
+useEffect(() => {
+  return () => {
+    selectedSeatsRef.current.forEach((seat) => {
+      socket.emit("releaseSeat", {
+        movieId: id,
+        seat,
+      });
+    });
+  };
+}, [id]);
+
+
+  useEffect(() => {
+  const handleSeatHeld = ({ seat }) => {
+    setHeldSeats((prev) => {
+      if (prev.includes(seat)) {
+        return prev;
+      }
+
+      return [...prev, seat];
+    });
+  };
+
+  const handleSeatReleased = ({ seat }) => {
+    setHeldSeats((prev) => {
+      return prev.filter((item) => item !== seat);
+    });
+  };
+
+  socket.on("seatHeld", handleSeatHeld);
+  socket.on("seatReleased", handleSeatReleased);
+
+  return () => {
+    socket.off("seatHeld", handleSeatHeld);
+    socket.off("seatReleased", handleSeatReleased);
+  };
+}, []);
+
+  useEffect(()=>{
+    socket.emit("JoinMovie",id)
+  },[id])
+  
    useEffect(() => {
     setSelectedSeats([]);
 }, [id]);
+
+
   return (
     <div className="w-full h-auto flex flex-col px-10 md:px-30 pb-25">
       <div className="w-full flex flex-col gap-2 justify-center items-center pt-10 mb-10">
@@ -115,6 +182,9 @@ const SelectSeat = () => {
                 key={i}
                 number={item.number}
                 isAvailable={item.isAvailable}
+                onSeatHold = {handleSeatHold}
+                onSeatRelease={handleSeatRelease}
+                isHeld = {heldSeats.includes(item.number)}
               />
             ))}
           </div>

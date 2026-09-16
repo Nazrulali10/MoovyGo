@@ -12,11 +12,11 @@ const Login = () => {
 
   const handleClick = async () => {
     try {
-      const { data } = await axios.post(`/api/user/${state}`, {
+      const { data } = await axios.post(`/api/user/${state.replaceAll(" ","")}`, {
         name,
         email,
         password,
-      });
+      }); 
       if (data.success) {
         setauthUser(data.user);
         toast.success(data.message);
